@@ -1,0 +1,7 @@
+/* new tab and blank pages in the same navy, so nothing flashes white */
+@-moz-document url("about:home"), url("about:newtab"), url("about:blank"), url("about:privatebrowsing") {
+  body, html { background: #050c1a !important; color: #e6f0ff !important; }
+  .top-sites .top-site-outer .tile, .search-wrapper .search-handoff-button, .search-wrapper input {
+    background: rgba(15, 34, 63, 0.8) !important; border: 1px solid rgba(127, 184, 255, 0.24) !important; border-radius: 14px !important; color: #e6f0ff !important;
+  }
+}

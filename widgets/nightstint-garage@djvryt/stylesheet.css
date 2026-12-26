@@ -1,0 +1,21 @@
+.ns-card { background-color: rgba(15, 34, 63, 0.74); border: 1px solid rgba(127, 184, 255, 0.22); border-radius: 18px; padding: 14px 16px; color: #e6f0ff; }
+.ns-title { font-size: 8.5pt; font-weight: bold; color: #8497b6; }
+.ns-live { font-size: 8.5pt; font-weight: bold; color: #3fd0ff; }
+.ns-off { font-size: 8.5pt; font-weight: bold; color: #8497b6; }
+.ns-big { font-size: 44pt; font-weight: bold; color: #e6f0ff; }
+.ns-mid { font-size: 17pt; font-weight: bold; color: #e6f0ff; }
+.ns-text { font-size: 10pt; color: #e6f0ff; }
+.ns-strong { font-size: 10pt; font-weight: bold; color: #e6f0ff; }
+.ns-accent { color: #3fd0ff; }
+.ns-muted { font-size: 10pt; color: #8497b6; }
+.ns-small { font-size: 8.5pt; color: #8497b6; }
+.ns-bar { height: 5px; border-radius: 3px; background-color: rgba(127, 184, 255, 0.17); }
+.ns-fill { height: 5px; border-radius: 3px; background-color: #3fd0ff; }
+.ns-fill-warn { height: 5px; border-radius: 3px; background-color: #ffd24a; }
+.ns-fill-bad { height: 5px; border-radius: 3px; background-color: #ff7b7b; }
+.ns-fill-good { height: 5px; border-radius: 3px; background-color: #5ee39a; }
+.ns-tile { border-radius: 12px; padding: 8px 2px 6px 2px; background-color: rgba(127, 184, 255, 0.08); color: #8497b6; font-size: 8.5pt; }
+.ns-tile:hover { background-color: rgba(127, 184, 255, 0.22); color: #e6f0ff; }
+.ns-go { border-radius: 12px; padding: 9px; background-color: #3fd0ff; color: #03202c; font-weight: bold; font-size: 10pt; }
+.ns-go:hover { background-color: #86e2ff; }
+.ns-art { border-radius: 12px; background-gradient-direction: horizontal; background-gradient-start: #3fd0ff; background-gradient-end: #9b7bff; }

@@ -1,0 +1,6 @@
+{"events":{"type":"list","description":"Races. Write the start as YYYY-MM-DD HH:MM in your own time, for example 2026-11-15 12:00.",
+  "columns":[{"id":"name","title":"Race","type":"string"},{"id":"when","title":"Starts (YYYY-MM-DD HH:MM)","type":"string"}],
+  "default":[]},
+ "simgrid":{"type":"list","description":"SimGrid championships. Paste the championship's link (thesimgrid.com/championships/...); its upcoming races are added by themselves and checked every 30 minutes.",
+  "columns":[{"id":"url","title":"Championship link","type":"string"},{"id":"name","title":"Short name (optional)","type":"string"}],
+  "default":[]}}

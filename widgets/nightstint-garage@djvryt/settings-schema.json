@@ -1,0 +1,9 @@
+{"apps":{"type":"list","description":"Apps (up to 8). Tick 'Race night' for the ones the big button should start.",
+  "columns":[{"id":"name","title":"Name","type":"string"},{"id":"icon","title":"Icon","type":"icon"},{"id":"cmd","title":"Command","type":"string"},{"id":"night","title":"Race night","type":"boolean"}],
+  "default":[
+   {"name":"LMU","icon":"steam","cmd":"steam steam://rungameid/2399420","night":true},
+   {"name":"VR Garage","icon":"vr-garage","cmd":"sh -c '\"$HOME/linux-simracing-utils/VRGarage/vr-garage-linux\"'","night":false},
+   {"name":"RingLink","icon":"ringlink","cmd":"sh -c '\"$HOME/RingLink/RingLink5/ringlink5-linux\"'","night":true},
+   {"name":"PitChief","icon":"pitchief","cmd":"sh -c '\"$HOME/linux-simracing-utils/PitChief/pitchief-linux\"'","night":true}]},
+ "button":{"type":"entry","default":"Start race night","description":"Text on the big button"},
+ "delay":{"type":"spinbutton","default":3,"min":0,"max":30,"step":1,"units":"seconds","description":"Pause between apps when starting them all"}}

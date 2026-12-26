@@ -1,0 +1,76 @@
+/* Night Stint for GTK 4 and libadwaita apps (Calculator, System Monitor, Text Editor...).
+   Installed as ~/.config/gtk-4.0/gtk.css by the Night Stint installer; the old file is kept. */
+
+@define-color accent_color #5fd9ff;
+@define-color accent_bg_color #3fd0ff;
+@define-color accent_fg_color #03202c;
+@define-color destructive_color #ff8b8b;
+@define-color destructive_bg_color #e5484d;
+@define-color destructive_fg_color #ffffff;
+@define-color success_color #5ee39a;
+@define-color success_bg_color #1fa863;
+@define-color warning_color #ffd24a;
+@define-color error_color #ff8b8b;
+
+@define-color window_bg_color #0c1729;
+@define-color window_fg_color #e6f0ff;
+@define-color view_bg_color #0a1424;
+@define-color view_fg_color #e6f0ff;
+@define-color headerbar_bg_color #0f1d33;
+@define-color headerbar_fg_color #e6f0ff;
+@define-color headerbar_border_color #e6f0ff;
+@define-color headerbar_backdrop_color #0c1729;
+@define-color headerbar_shade_color rgba(0, 0, 0, 0.36);
+@define-color sidebar_bg_color #0d1a2e;
+@define-color sidebar_fg_color #e6f0ff;
+@define-color sidebar_backdrop_color #0c1729;
+@define-color sidebar_shade_color rgba(0, 0, 0, 0.36);
+@define-color secondary_sidebar_bg_color #0b1729;
+@define-color card_bg_color rgba(127, 184, 255, 0.07);
+@define-color card_fg_color #e6f0ff;
+@define-color card_shade_color rgba(0, 0, 0, 0.36);
+@define-color dialog_bg_color #0f1d33;
+@define-color dialog_fg_color #e6f0ff;
+@define-color popover_bg_color #11213a;
+@define-color popover_fg_color #e6f0ff;
+@define-color popover_shade_color rgba(0, 0, 0, 0.36);
+@define-color thumbnail_bg_color #11213a;
+@define-color thumbnail_fg_color #e6f0ff;
+@define-color shade_color rgba(0, 0, 0, 0.36);
+@define-color scrollbar_outline_color rgba(0, 0, 0, 0.5);
+
+/* libadwaita 1.6 and later read these */
+:root {
+  --accent-color: #5fd9ff;
+  --accent-bg-color: #3fd0ff;
+  --accent-fg-color: #03202c;
+  --window-bg-color: #0c1729;
+  --window-fg-color: #e6f0ff;
+  --view-bg-color: #0a1424;
+  --view-fg-color: #e6f0ff;
+  --headerbar-bg-color: #0f1d33;
+  --headerbar-fg-color: #e6f0ff;
+  --headerbar-backdrop-color: #0c1729;
+  --sidebar-bg-color: #0d1a2e;
+  --sidebar-fg-color: #e6f0ff;
+  --sidebar-backdrop-color: #0c1729;
+  --secondary-sidebar-bg-color: #0b1729;
+  --card-bg-color: rgba(127, 184, 255, 0.07);
+  --card-fg-color: #e6f0ff;
+  --dialog-bg-color: #0f1d33;
+  --dialog-fg-color: #e6f0ff;
+  --popover-bg-color: #11213a;
+  --popover-fg-color: #e6f0ff;
+  --thumbnail-bg-color: #11213a;
+  --window-radius: 22px;
+}
+
+/* rounder everything */
+window.csd, window.csd.background { border-radius: 22px; }
+window.maximized, window.tiled, window.fullscreen { border-radius: 0; }
+button, entry, spinbutton, dropdown > button, .linked > button:only-child { border-radius: 17px; }
+button.circular, windowcontrols > button { border-radius: 99px; }
+popover > contents, popover.menu > contents { border-radius: 22px; }
+.card, list.boxed-list, .boxed-list { border-radius: 22px; }
+row, .navigation-sidebar > row { border-radius: 14px; }
+button.suggested-action { color: #03202c; }

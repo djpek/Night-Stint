@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style-scheme id="night-stint" name="Night Stint" version="1.0" kind="dark">
+  <description>Navy and cyan, to match the Night Stint theme</description>
+  <color name="bg" value="#0a1424"/>
+  <color name="bg2" value="#0f1d33"/>
+  <color name="fg" value="#e6f0ff"/>
+  <color name="dim" value="#6f84a6"/>
+  <color name="cyan" value="#3fd0ff"/>
+  <color name="green" value="#5ee39a"/>
+  <color name="yellow" value="#ffd24a"/>
+  <color name="red" value="#ff7b7b"/>
+  <color name="violet" value="#c08bff"/>
+  <color name="blue" value="#86c2ff"/>
+  <style name="text" foreground="fg" background="bg"/>
+  <style name="selection" foreground="#03202c" background="cyan"/>
+  <style name="cursor" foreground="cyan"/>
+  <style name="current-line" background="bg2"/>
+  <style name="line-numbers" foreground="dim" background="bg"/>
+  <style name="current-line-number" foreground="cyan" background="bg2"/>
+  <style name="right-margin" foreground="dim" background="bg2"/>
+  <style name="bracket-match" foreground="#03202c" background="cyan" bold="true"/>
+  <style name="search-match" foreground="#03202c" background="yellow"/>
+  <style name="def:comment" foreground="dim" italic="true"/>
+  <style name="def:string" foreground="green"/>
+  <style name="def:keyword" foreground="cyan" bold="true"/>
+  <style name="def:type" foreground="violet"/>
+  <style name="def:number" foreground="yellow"/>
+  <style name="def:constant" foreground="yellow"/>
+  <style name="def:function" foreground="blue"/>
+  <style name="def:preprocessor" foreground="violet"/>
+  <style name="def:error" foreground="red" underline="error"/>
+  <style name="def:heading" foreground="cyan" bold="true"/>
+</style-scheme>

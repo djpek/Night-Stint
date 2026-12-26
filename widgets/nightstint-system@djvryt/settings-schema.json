@@ -1,0 +1,1 @@
+{"interval":{"type":"spinbutton","default":2,"min":1,"max":10,"step":1,"units":"seconds","description":"Update every"}}

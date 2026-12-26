@@ -1,0 +1,175 @@
+/* Night Stint for Firefox: the toolbars float as glass pills over a dark window,
+   the extension icons sit in one outlined group, tabs are rounded pills.
+   Needs toolkit.legacyUserProfileCustomizations.stylesheets = true in about:config. */
+
+:root {
+  --ns-bg: #050c1a;
+  --ns-glass: rgba(13, 30, 56, 0.90);
+  --ns-glass-strong: rgba(15, 34, 63, 0.96);
+  --ns-line: rgba(127, 184, 255, 0.24);
+  --ns-text: #e6f0ff;
+  --ns-muted: #8497b6;
+  --ns-accent: #3fd0ff;
+  --ns-radius: 14px;
+  /* how much the area behind the bars is darkened: 0 = fully see-through */
+  --ns-toolbox-tint: rgba(5, 12, 26, 0.18);
+}
+
+/* the window itself is see-through: the desktop shows between the pills.
+   (needs mozilla.widget.use-argb-visuals = true, set in user.js) */
+:root, body, #main-window, #browser, #tabbrowser-tabbox, #appcontent, #navigator-toolbox-background, #browser-panel, #customization-container {
+  appearance: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+#navigator-toolbox, #titlebar, #TabsToolbar, #nav-bar, #PersonalToolbar, #toolbar-menubar {
+  appearance: none !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+#navigator-toolbox {
+  background: var(--ns-toolbox-tint) !important;
+  padding: 6px 8px 4px !important;
+}
+
+/* tabs: dark rounded pills, the active one lifted with a cyan edge */
+.tabbrowser-tab { min-height: 34px !important; }
+.tab-background {
+  border-radius: 12px !important;
+  background: rgba(13, 30, 56, 0.80) !important;
+  border: 1px solid transparent !important;
+  margin-block: 3px !important;
+  box-shadow: none !important;
+}
+.tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected]) { background: rgba(127, 184, 255, 0.16) !important; }
+.tab-background[selected], .tab-background[multiselected] {
+  background: var(--ns-glass-strong) !important;
+  border-color: var(--ns-line) !important;
+  box-shadow: inset 0 2px 0 0 var(--ns-accent), 0 4px 14px rgba(0, 0, 0, 0.4) !important;
+}
+.tab-label { color: var(--ns-text) !important; font-weight: 500; }
+.tabbrowser-tab:not([selected]) .tab-label { color: var(--ns-muted) !important; }
+.tab-close-button { border-radius: 50% !important; }
+#tabs-newtab-button, #new-tab-button, #alltabs-button, .scrollbutton-up, .scrollbutton-down { border-radius: 10px !important; }
+.tabbrowser-tab::after, .tabbrowser-tab::before { display: none !important; }   /* no separators between tabs */
+
+/* address bar row: one glass pill */
+#nav-bar {
+  --toolbarbutton-icon-fill: var(--ns-text) !important;
+  --toolbarbutton-icon-fill-opacity: 1 !important;
+  color: var(--ns-text) !important;
+  margin: 4px 0 2px !important;
+  padding: 3px 6px !important;
+  background: var(--ns-glass) !important;
+  border: 1px solid var(--ns-line) !important;
+  border-radius: var(--ns-radius) !important;
+}
+#urlbar-background, #searchbar {
+  background: rgba(5, 12, 26, 0.55) !important;
+  border: 1px solid var(--ns-line) !important;
+  border-radius: 11px !important;
+  box-shadow: none !important;
+}
+#urlbar[focused] > #urlbar-background { border-color: var(--ns-accent) !important; }
+#urlbar-input, #urlbar-input::placeholder { color: var(--ns-text) !important; }
+#urlbar-input::placeholder { color: var(--ns-muted) !important; opacity: 1; }
+.urlbarView { background: var(--ns-glass-strong) !important; border-radius: 0 0 12px 12px; }
+
+/* the extension icons as one outlined group: everything right of the address bar
+   (flexible spaces are left out, so the box starts at the first real button) */
+#nav-bar-customization-target { align-items: center; }
+#nav-bar-customization-target > #urlbar-container ~ *:not([hidden]):not(toolbarspring):not(toolbarspacer):not(toolbarseparator),
+#nav-bar > #unified-extensions-button,
+#nav-bar > #PanelUI-button {
+  background: rgba(127, 184, 255, 0.07) !important;
+  border-top: 1.5px solid rgba(230, 240, 255, 0.8) !important;
+  border-bottom: 1.5px solid rgba(230, 240, 255, 0.8) !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding-inline: 3px !important;
+  padding-block: 0 !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  box-sizing: border-box !important;
+  align-self: center !important;
+  align-items: center;
+}
+#nav-bar-customization-target > #urlbar-container ~ toolbarspring { border: none !important; background: none !important; }
+#nav-bar-customization-target > #urlbar-container + *:not([hidden]):not(toolbarspring),
+#nav-bar-customization-target > #urlbar-container + [hidden] + *:not([hidden]):not(toolbarspring),
+#nav-bar-customization-target > #urlbar-container ~ toolbarspring + *:not([hidden]),
+#nav-bar-customization-target > #urlbar-container ~ toolbarspring + [hidden] + *:not([hidden]),
+#nav-bar-customization-target > #urlbar-container ~ toolbarspring + [hidden] + [hidden] + *:not([hidden]),
+#nav-bar-customization-target:not(:has(> #urlbar-container ~ *:not([hidden]):not(toolbarspring):not(toolbarspacer))) + #unified-extensions-button {
+  border-left: 1.5px solid rgba(230, 240, 255, 0.8) !important;
+  border-radius: 11px 0 0 11px !important;
+  padding-inline-start: 7px !important;
+  margin-inline-start: 6px !important;
+}
+#nav-bar > #PanelUI-button {
+  border-right: 1.5px solid rgba(230, 240, 255, 0.8) !important;
+  border-radius: 0 11px 11px 0 !important;
+  padding-inline-end: 7px !important;
+}
+#nav-bar > #PanelUI-button > #PanelUI-menu-button { margin: 0 !important; }
+/* buttons generally */
+toolbarbutton .toolbarbutton-icon, .toolbarbutton-1 > .toolbarbutton-badge-stack { border-radius: 9px !important; }
+toolbarbutton:hover .toolbarbutton-icon, .toolbarbutton-1:hover > .toolbarbutton-badge-stack { background: rgba(127, 184, 255, 0.18) !important; }
+#back-button > .toolbarbutton-icon { border-radius: 9px !important; background: transparent !important; border: none !important; }
+
+/* bookmarks bar: a slimmer glass pill */
+#PersonalToolbar {
+  margin: 2px 0 4px !important;
+  padding: 2px 8px !important;
+  background: var(--ns-glass) !important;
+  border: 1px solid var(--ns-line) !important;
+  border-radius: 12px !important;
+  color: var(--ns-text) !important;
+}
+#PersonalToolbar .bookmark-item { border-radius: 8px !important; }
+#PersonalToolbar .bookmark-item:hover { background: rgba(127, 184, 255, 0.16) !important; }
+
+/* menus, popups, sidebar */
+menupopup, panel, .panel-arrowcontent, #appMenu-popup, #PanelUI-popup {
+  --arrowpanel-background: var(--ns-glass-strong) !important;
+  --arrowpanel-border-color: var(--ns-line) !important;
+  --arrowpanel-border-radius: 14px !important;
+  --panel-background: var(--ns-glass-strong) !important;
+  --panel-border-color: var(--ns-line) !important;
+  --panel-border-radius: 14px !important;
+  --panel-color: var(--ns-text) !important;
+}
+menuitem:hover, menu:hover, .subviewbutton:hover { background: rgba(63, 208, 255, 0.18) !important; border-radius: 8px !important; }
+#sidebar-box, #sidebar-header { background: var(--ns-bg) !important; color: var(--ns-text) !important; }
+findbar { background: var(--ns-glass-strong) !important; border-radius: 12px 12px 0 0; }
+
+/* the page edge: a rounded top corner where the content starts */
+#tabbrowser-tabpanels { background: transparent !important; }
+.browserStack { border-radius: 12px 12px 0 0; overflow: hidden; }
+
+/* window buttons (minimize / maximize / close): one blue glass box with the same outline as
+   the extension group, and brighter icons so they're easy to see on the dark tab strip */
+.titlebar-buttonbox-container { align-items: center !important; padding-inline: 6px !important; }
+.titlebar-buttonbox {
+  background: var(--ns-glass-strong) !important;
+  border: 1.5px solid rgba(230, 240, 255, 0.8) !important;
+  border-radius: 11px !important;
+  height: 34px !important;
+  padding-inline: 4px !important;
+  align-items: center !important;
+  overflow: hidden;
+}
+.titlebar-button {
+  color: var(--ns-text) !important;
+  fill: var(--ns-text) !important;
+  opacity: 1 !important;
+  padding: 0 9px !important;
+  height: 30px !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+}
+.titlebar-button > .toolbarbutton-icon { opacity: 1 !important; }
+.titlebar-button:hover { background: rgba(127, 184, 255, 0.22) !important; }
+.titlebar-close:hover { background: #e5484d !important; color: #fff !important; fill: #fff !important; }
